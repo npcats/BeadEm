@@ -2,10 +2,20 @@ const categories = document.getElementById('categories');
 const earrings = document.getElementById('earrings');
 const triangle = document.getElementById('triangle');
 
-function setShopSections({ showCategoriesSection, showEarringsSection, showTriangleSection }) {
+const extraCollections = {
+  arrow: document.getElementById('arrow'),
+  facet: document.getElementById('facet'),
+  teardrop: document.getElementById('teardrop'),
+  variety: document.getElementById('variety'),
+};
+
+function setShopSections({ showCategoriesSection, showEarringsSection, showTriangleSection, showCollection = null }) {
   categories.classList.toggle('hidden', !showCategoriesSection);
   earrings.classList.toggle('hidden', !showEarringsSection);
   triangle.classList.toggle('hidden', !showTriangleSection);
+  Object.entries(extraCollections).forEach(([name, section]) => {
+    section.classList.toggle('hidden', name !== showCollection);
+  });
 
   document.getElementById('shop').scrollIntoView();
 }
@@ -33,6 +43,20 @@ function showTriangleTwist() {
     showTriangleSection: true,
   });
 }
+
+function showCollection(name) {
+  setShopSections({
+    showCategoriesSection: false,
+    showEarringsSection: false,
+    showTriangleSection: false,
+    showCollection: name,
+  });
+}
+
+function showArrow() { showCollection('arrow'); }
+function showFacet() { showCollection('facet'); }
+function showTeardrop() { showCollection('teardrop'); }
+function showVariety() { showCollection('variety'); }
 
 const contactForm = document.getElementById('contactForm');
 const msg = document.getElementById('msg');
